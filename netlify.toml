@@ -1,5 +1,10 @@
 [build]
   command = "npm run build"
+  publish = ".next"
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Explicitly enable the Next.js runtime on this previously non-Next.js Netlify site.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
