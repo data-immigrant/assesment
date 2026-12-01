@@ -6,7 +6,7 @@ This is the **Netlify deployment edition** of the Data Immigrant technical asses
 
 1. Extract this ZIP into a new folder. Upload the **extracted source files** to a private GitHub/GitLab repository (do not upload the ZIP as if it were a static site).
 2. On Netlify, choose **Add new project → Import an existing project**, connect the repository, and select it.
-3. Use **Build command:** `npm run build`; **Publish directory:** `.next` (specified in `netlify.toml`). Netlify's Next.js runtime handles the server-rendered pages and API routes. Node.js 22 is specified.
+3. Use **Build command:** `npm run build`; **Publish directory:** `.next` (specified in `netlify.toml`). Netlify's Next.js runtime handles the server-rendered pages and API routes. Since this site was first created before the Next.js app was added, `netlify.toml` explicitly enables `@netlify/plugin-nextjs` (version pinned in `package.json`) to ensure the runtime and functions are generated. Node.js 22 is specified.
 4. In **Project configuration → Environment variables**, add:
    - `ADMIN_PASSWORD`: a private reviewer password with **at least 12 characters**.
    - `SESSION_SIGNING_KEY`: an independently generated random secret with **at least 32 characters** (for example `openssl rand -hex 32`).
@@ -71,7 +71,7 @@ The original unmodified Cloudflare/Vinext source is provided in a separate ZIP, 
 | Symptom | Likely issue | Fix |
 | --- | --- | --- |
 | Build output error mentioning `vinext` | You deployed the **original** Cloudflare ZIP, not this Netlify edition | Use this folder; `package.json` must say `"build": "next build"` |
-| Netlify deploy page is blank or 404 | Source ZIP was used in static/manual drag-and-drop deploy, or base directory is wrong | Import the extracted folder through a Git repository; if the repository contains the `DI_Assessment_Netlify` folder, set **Base directory** to `DI_Assessment_Netlify` |
+| Netlify deploy page is blank or 404 | Source ZIP was used in static/manual drag-and-drop deploy, base directory is wrong, or Next.js runtime was not activated | Import the extracted folder through a Git repository; verify `@netlify/plugin-nextjs` runs and bundles `___netlify-server-handler` in the build log, then deploy the latest main commit |
 | Candidate landing page loads but Begin assessment fails | API is not running or Netlify Blobs is unavailable | Open `/api/health`, check Netlify function logs, and redeploy after correcting settings |
 | `/admin` loads but reviewer sign-in fails | Missing/short `ADMIN_PASSWORD` or `SESSION_SIGNING_KEY` | Set both in Netlify environment variables, available to Functions, then redeploy |
 | Reviewer login works but answers are missing | Candidate has not submitted, project data was stored on another deployment/provider, or incorrect storage region | Complete a new test attempt; Cloudflare D1 submissions do not migrate automatically |
